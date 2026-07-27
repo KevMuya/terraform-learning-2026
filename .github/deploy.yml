@@ -1,0 +1,25 @@
+name: 'Terraform CI-CD Automation'
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  automation-job:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Get Code From GitHub
+      uses: actions/checkout@v4
+
+    - name: Install Terraform on Runner
+      uses: hashicorp/setup-terraform@v3
+
+    - name: Initialize
+      run: terraform init
+
+    - name: Validate Code Syntax
+      run: terraform validate
+
+    - name: Run Dry Run Plan
+      run: terraform plan
