@@ -16,9 +16,9 @@ resource "docker_image" "nginx_img" {
 
 resource "docker_container" "nginx_server" {
   image = docker_image.nginx_img.image_id
-  name  = "my_practice_web_server"
+  name  = "var.container_name"
   ports {
     internal = 80
-    external = 8080
+    external = var.external_port
   }
 }
