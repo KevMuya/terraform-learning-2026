@@ -23,3 +23,7 @@ jobs:
 
     - name: Run Dry Run Plan
       run: terraform plan
+
+    - name: Continuous Deployment (Apply)
+      if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+      run: terraform apply -auto-approve
