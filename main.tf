@@ -16,9 +16,13 @@ resource "docker_image" "nginx_img" {
 
 resource "docker_container" "nginx_server" {
   image = docker_image.nginx_img.image_id
-  name  = "var.container_name"
+  name  = var.container_name
   ports {
     internal = 80
     external = var.external_port
+  }
+  volumes {
+    host_path      = "C:/Users/KevinMuya_fkmy48j/OneDrive - eOperations/Documents/Terraform Practice/terraform-pratice/html"
+    container_path = "/usr/share/nginx/html"
   }
 }
