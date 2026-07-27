@@ -22,7 +22,7 @@ resource "docker_container" "nginx_server" {
     external = var.external_port
   }
   volumes {
-    host_path      = "substr(path.cwd, 0, 1) == "/" ? "${path.cwd}/html" : "C:/Users/KevinMuya_fkmy48j/OneDrive - eOperations/Documents/Terraform Practice/terraform-pratice/html"
+    host_path      = abspath("${path.module}/html")
     container_path = "/usr/share/nginx/html"
   }
-}
+} 
